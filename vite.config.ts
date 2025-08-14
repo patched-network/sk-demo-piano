@@ -6,8 +6,10 @@ import { fileURLToPath, URL } from 'node:url';
 
 // Determine build mode from environment variable
 const buildMode = process.env.BUILD_MODE || 'webapp';
+const base = process.env.NODE_ENV === 'production' ? '/sk-demo-piano/' : '/';
 
 export default defineConfig({
+  base,
   plugins: [
     vue(),
     // Only include dts plugin for library builds
